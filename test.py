@@ -3,16 +3,16 @@ print("test")
 
 # Greenwood Community Library
 
-
+#class that  sotores the info and keep all info in one place
 class LibraryItem:
-
+#i used init to give each new book  its own information
     def __init__(self, book_id, title, author):
         self.set_book_id(book_id)
         self.set_title(title)
         self.set_author(author)
         self.set_status("Available")
 
-    
+    #i used this to get book info
     def get_book_id(self):
         return self.__book_id
 
@@ -25,7 +25,7 @@ class LibraryItem:
     def get_status(self):
         return self.__status
 
-    
+    # i used this these to update  book information  and check values
     def set_book_id(self, book_id):
         if not book_id.strip():
             raise ValueError("Book ID cannot be empty.")
@@ -55,7 +55,7 @@ class LibraryItem:
             + self.__status
         )
 
-
+#i used this calss to reuse the code  from libraryitem
 
 class Book(LibraryItem):
 
@@ -67,13 +67,13 @@ class Book(LibraryItem):
         )
 
 
-
+# i used this class to manage all books in  the library
 class Library:
 
     def __init__(self):
         self.books = []
 
-    
+    # this lets me add new book
     def add_book(self, book):
 
         for existing_book in self.books:
@@ -83,7 +83,7 @@ class Library:
         self.books.append(book)
         return "Book added successfully."
 
-    
+     #i used this to find a book by its id 
     def find_book(self, book_id):
 
         for book in self.books:
@@ -92,7 +92,7 @@ class Library:
 
         return None
 
-    
+    #this lets me borrow a book and change its status
     def borrow_book(self, book_id):
 
         book = self.find_book(book_id)
@@ -106,7 +106,7 @@ class Library:
         book.set_status("Borrowed")
         return "Book borrowed successfully."
 
-    
+    #this lt me return a book and make it available again
     def return_book(self, book_id):
 
         book = self.find_book(book_id)
@@ -120,7 +120,7 @@ class Library:
         book.set_status("Available")
         return "Book returned successfully."
 
-    
+    #i used this to show only books that available
     def show_available_books(self):
 
         available_books = []
@@ -137,7 +137,7 @@ class Library:
                 print(book.display_details())
 
 
-
+#this shows the user the options they can  choose from
 def display_menu():
 
     print("\n===== GREENWOOD COMMUNITY LIBRARY =====")
@@ -148,11 +148,11 @@ def display_menu():
     print("5. Exit")
 
 
-
+# this is were i control the whole program 
 def main():
 
     library = Library()
-
+# used this loop to keep the menu runing until the user exits.
     while True:
 
         display_menu()
@@ -162,7 +162,7 @@ def main():
         if choice == "1":
 
             print("\n--- Add New Book ---")
-
+# i used this to catch error so the program dont stop 
             try:
                 book_id = input("Enter Book ID: ")
                 title = input("Enter Title: ")
